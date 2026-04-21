@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remolacha — Phong cách thuần khiết</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap)" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #000000;
+      --white:   #FFFFFF;
+      --gray:    #6F6F6F;
+      --bg:      #FFFFFF;
+      --serif:   'Instrument Serif', Georgia, serif;
+      --sans:    'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── Animations ── */
+    @keyframes fade-rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-rise        { animation: fade-rise 0.8s ease-out both; }
+    .fade-rise-d1     { animation: fade-rise 0.8s ease-out 0.2s both; }
+    .fade-rise-d2     { animation: fade-rise 0.8s ease-out 0.4s both; }
+    .fade-rise-d3     { animation: fade-rise 0.8s ease-out 0.6s both; }
+    .fade-rise-d4     { animation: fade-rise 0.8s ease-out 0.8s both; }
+
+    /* ── Hero Container ── */
+    #hero-section {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    /* ── Video Background ── */
+    #bg-video {
+      position: absolute;
+      inset: auto 0 0 0;
+      top: 300px;
+      width: 100%;
+      height: calc(100% - 300px);
+      object-fit: cover;
+      z-index: 0;
+      transition: opacity 0.05s linear;
+    }
+
+    /* ── Gradient Overlay ── */
+    .video-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        var(--white) 0%,
+        transparent 35%,
+        transparent 65%,
+        var(--white) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: relative;
+      z-index: 10;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .logo sup {
+      font-size: 0.55em;
+      vertical-align: super;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      text-decoration: none;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover { color: var(--black); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 9999px;
+      padding: 10px 24px;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s;
+    }
+
+    .nav-cta:hover { transform: scale(1.03); background: #222; }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--black);
+      transition: all 0.3s;
+    }
+
+    /* ── Hero Section ── */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding-top: calc(8rem - 75px);
+      padding-bottom: 10rem;
+      padding-left: 24px;
+      padding-right: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.06);
+      border-radius: 9999px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      color: var(--gray);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--black);
+    }
+
+    .hero-headline {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--black);
+      max-width: 900px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-headline em {
+      color: var(--gray);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: var(--gray);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 9999px;
+      padding: 18px 56px;
+      font-family: var(--sans);
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s;
+    }
+
+    .btn-primary:hover { transform: scale(1.03); background: #222; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .btn-secondary:hover { color: var(--black); }
+
+    .btn-secondary svg { transition: transform 0.2s; }
+    .btn-secondary:hover svg { transform: translateX(3px); }
+
+    /* ── Scroll indicator ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.4;
+    }
+
+    .scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    @keyframes bounce-down {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(5px); }
+    }
+
+    .scroll-hint svg { animation: bounce-down 1.6s ease-in-out infinite; }
+
+    /* ═══════════════════════════════════════
+       FEATURED PRODUCTS SECTION
+    ═══════════════════════════════════════ */
+    .section { max-width: 1280px; margin: 0 auto; padding: 80px 32px; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      max-width: 560px;
+    }
+
+    .section-title em { color: var(--gray); font-style: italic; }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .view-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .view-all:hover { color: var(--black); }
+
+    /* Product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      cursor: pointer;
+      group: true;
+    }
+
+    .product-img-wrap {
+      position: relative;
+      background: #F5F5F5;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      margin-bottom: 16px;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-wrap img { transform: scale(1.04); }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--white);
+      border-radius: 9999px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .product-quick-add {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 9999px;
+      padding: 8px 18px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .product-card:hover .product-quick-add {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price { font-size: 0.9rem; color: var(--gray); }
+    .product-price strong { color: var(--black); }
+
+    .product-colors {
+      display: flex;
+      gap: 5px;
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    /* ═══════════════════════════════════════
+       BANNER / COLLECTION
+    ═══════════════════════════════════════ */
+    .collection-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #0A0A0A;
+      min-height: 500px;
+      display: flex;
+      align-items: flex-end;
+      max-width: 1280px;
+      margin: 0 auto 80px;
+      margin-left: 32px;
+      margin-right: 32px;
+    }
+
+    .collection-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+      transition: transform 0.6s ease;
+    }
+
+    .collection-banner:hover img { transform: scale(1.03); }
+
+    .collection-banner-inner {
+      position: relative;
+      z-index: 2;
+      padding: 48px;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%);
+      width: 100%;
+    }
+
+    .collection-banner-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 12px;
+    }
+
+    .collection-banner-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    .collection-banner-title em { color: rgba(255,255,255,0.55); font-style: italic; }
+
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 9999px;
+      padding: 12px 28px;
+      font-size: 0.875rem;
+      color: var(--white);
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.7); }
+
+    /* ═══════════════════════════════════════
+       VALUES / WHY US
+    ═══════════════════════════════════════ */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1px;
+      background: #E8E8E8;
+      border: 1px solid #E8E8E8;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+
+    .value-item {
+      background: var(--white);
+      padding: 36px 28px;
+    }
+
+    .value-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .value-desc {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════ */
+    .testimonials-section {
+      background: #F7F7F7;
+      padding: 80px 0;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 3rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+
+    .star { color: var(--black); font-size: 0.85rem; }
+
+    .testimonial-text {
+      font-family: var(--serif);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--black);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #E0E0E0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    .author-name { font-size: 0.875rem; font-weight: 500; color: var(--black); }
+    .author-meta { font-size: 0.75rem; color: var(--gray); }
+
+    /* ═══════════════════════════════════════
+       NEWSLETTER
+    ═══════════════════════════════════════ */
+    .newsletter-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-text { flex: 1; min-width: 260px; }
+
+    .newsletter-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .newsletter-title em { color: var(--gray); font-style: italic; }
+
+    .newsletter-sub { font-size: 0.9rem; color: var(--gray); }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      background: #F0F0F0;
+      border-radius: 9999px;
+      padding: 6px;
+      min-width: 340px;
+      max-width: 440px;
+      flex: 1;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      padding: 10px 16px;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      color: var(--black);
+    }
+
+    .newsletter-input::placeholder { color: var(--gray); }
+
+    .newsletter-btn {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 9999px;
+      padding: 10px 24px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .newsletter-btn:hover { background: #333; }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer {
+      border-top: 1px solid #E8E8E8;
+      padding: 60px 32px 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 0.875rem;
+      color: var(--gray);
+      line-height: 1.7;
+      margin-top: 12px;
+      max-width: 260px;
+    }
+
+    .footer-col-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--black); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid #E8E8E8;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font-size: 0.8rem; color: var(--gray); }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-socials a {
+      font-size: 0.8rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-socials a:hover { color: var(--black); }
+
+    /* ═══════════════════════════════════════
+       MOBILE
+    ═══════════════════════════════════════ */
+    @media (max-width: 768px) {
+      nav { padding: 20px 20px; }
+
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: var(--white);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+      }
+
+      .nav-links.open a { font-size: 1.5rem; }
+      .nav-links.open .nav-cta { display: flex; font-size: 1rem; padding: 14px 40px; }
+
+      .section { padding: 60px 20px; }
+
+      .collection-banner { margin-left: 20px; margin-right: 20px; min-height: 360px; }
+      .collection-banner-inner { padding: 28px; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; }
+
+      .newsletter-form { min-width: unset; width: 100%; }
+
+      .hero-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════ -->
+<section id="hero-section">
+
+  <!-- Video background -->
+  <video
+    id="bg-video"
+    src="[d8j0ntlcm91z4.cloudfront.net](https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_083109_283f3553-e28f-428b-a723-d639c617eb2b.mp4)"
+    muted
+    playsinline
+    preload="auto"
+  ></video>
+
+  <!-- Gradient overlays -->
+  <div class="video-gradient"></div>
+
+  <!-- Navigation -->
+  <nav class="fade-rise">
+    <a href="#" class="logo">Remolacha<sup>®</sup></a>
+
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="#" class="active">Trang chủ</a></li>
+      <li><a href="#">Bộ sưu tập</a></li>
+      <li><a href="#">Về chúng tôi</a></li>
+      <li><a href="#">Tạp chí</a></li>
+      <li><a href="#">Liên hệ</a></li>
+      <li><a href="#" class="nav-cta">Mua ngay</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero content -->
+  <div class="hero-content">
+    <div class="hero-badge fade-rise">
+      <span class="hero-badge-dot"></span>
+      Bộ sưu tập mới — SS 2025
+    </div>
+
+    <h1 class="hero-headline fade-rise-d1">
+      Phong cách <em>thuần khiết,</em><br />
+      không bao giờ <em>phai mờ.</em>
+    </h1>
+
+    <p class="hero-desc fade-rise-d2">
+      Mỗi sản phẩm là lời tuyên ngôn về sự tinh tế. Được làm thủ công từ những chất liệu được chọn lọc kỹ lưỡng, dành cho những ai trân trọng vẻ đẹp lâu bền.
+    </p>
+
+    <div class="hero-actions fade-rise-d3">
+      <a href="#" class="btn-primary">Khám phá bộ sưu tập</a>
+      <a href="#" class="btn-secondary">
+        Xem lookbook
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint fade-rise-d4">
+    <span>Cuộn xuống</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 3V13M8 13L4 9M8 13L12 9" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FEATURED PRODUCTS
+════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Nổi bật</p>
+      <h2 class="section-title">Được yêu thích <em>nhất tuần</em></h2>
+    </div>
+    <a href="#" class="view-all">
+      Xem tất cả
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&q=80)" alt="Áo linen trắng" />
+        <span class="product-tag">Mới</span>
+        <button class="product-quick-add">+ Thêm vào giỏ</button>
+      </div>
+      <p class="product-name">Áo Linen Bắc Âu</p>
+      <div class="product-meta">
+        <span class="product-price"><strong>890.000₫</strong></span>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#F5F0EB"></div>
+          <div class="color-dot" style="background:#1A1A1A"></div>
+          <div class="color-dot" style="background:#C4B5A0"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80)" alt="Quần wide leg" />
+        <button class="product-quick-add">+ Thêm vào giỏ</button>
+      </div>
+      <p class="product-name">Quần Wide Leg Minimalist</p>
+      <div class="product-meta">
+        <span class="product-price"><strong>1.200.000₫</strong></span>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#D4C5B0"></div>
+          <div class="color-dot" style="background:#2D2D2D"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80)" alt="Túi da thực vật" />
+        <span class="product-tag">Best seller</span>
+        <button class="product-quick-add">+ Thêm vào giỏ</button>
+      </div>
+      <p class="product-name">Túi Da Thực Vật Tote</p>
+      <div class="product-meta">
+        <span class="product-price"><strong>1.650.000₫</strong></span>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#8B7355"></div>
+          <div class="color-dot" style="background:#1A1A1A"></div>
+          <div class="color-dot" style="background:#E8DDD0"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1594938298603-c8148c4b3ae0?w=600&q=80)" alt="Áo khoác nhẹ" />
+        <button class="product-quick-add">+ Thêm vào giỏ</button>
+      </div>
+      <p class="product-name">Áo Khoác Nhẹ Mùa Hè</p>
+      <div class="product-meta">
+        <span class="product-price"><strong>1.450.000₫</strong></span>
+        <div class="product-colors">
+          <div class="color-dot" style="background:#F0EBE3"></div>
+          <div class="color-dot" style="background:#6B7280"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     COLLECTION BANNER
+════════════════════════════════════════════ -->
+<div class="collection-banner">
+  <img src="[images.unsplash.com](https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1400&q=85)" alt="Summer Collection" />
+  <div class="collection-banner-inner">
+    <p class="collection-banner-label">Bộ sưu tập đặc biệt</p>
+    <h2 class="collection-banner-title">Hè này, hãy để phong cách <em>lên tiếng.</em></h2>
+    <a href="#" class="btn-outline-white">
+      Khám phá ngay
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     VALUES
+════════════════════════════════════════════ -->
+<div class="section" style="padding-bottom: 80px;">
+  <p class="section-label">Cam kết của chúng tôi</p>
+  <h2 class="section-title">Tại sao chọn <em>Remolacha?</em></h2>
+
+  <div class="values-grid">
+    <div class="value-item">
+      <div class="value-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <p class="value-title">Chất lượng đảm bảo</p>
+      <p class="value-desc">Kiểm tra nghiêm ngặt từng sản phẩm trước khi đến tay bạn. Hoàn tiền 100% nếu không ưng ý.</p>
+    </div>
+
+    <div class="value-item">
+      <div class="value-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+        </svg>
+      </div>
+      <p class="value-title">Giao hàng nhanh</p>
+      <p class="value-desc">Giao trong 24h tại nội thành, 2–3 ngày toàn quốc. Miễn phí vận chuyển cho đơn từ 500.000₫.</p>
+    </div>
+
+    <div class="value-item">
+      <div class="value-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <p class="value-title">Làm thủ công</p>
+      <p class="value-desc">Mỗi sản phẩm được may đo tỉ mỉ bởi các nghệ nhân có kinh nghiệm, không sản xuất đại trà.</p>
+    </div>
+
+    <div class="value-item">
+      <div class="value-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5">
+          <path d="M7 16.5L3 12l4-4.5M17 7.5L21 12l-4 4.5M14 4l-4 16"/>
+        </svg>
+      </div>
+      <p class="value-title">Bền vững</p>
+      <p class="value-desc">Chúng tôi chọn vật liệu tự nhiên, thân thiện môi trường. Đẹp không đánh đổi trái đất.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<div class="testimonials-section">
+  <div class="section" style="padding: 80px 32px;">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Khách hàng nói gì</p>
+        <h2 class="section-title">Những cảm nhận <em>thật nhất</em></h2>
+      </div>
+    </div>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Chưa bao giờ tôi mặc một chiếc áo lại cảm thấy thoải mái đến vậy. Vải nhẹ, may khéo, màu giữ đẹp sau nhiều lần giặt."</p>
+        <div class="testimonial-author">
+          <div class="avatar">HN</div>
+          <div>
+            <p class="author-name">Hà Nguyên</p>
+            <p class="author-meta">Hà Nội · Khách hàng thân thiết</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Giao hàng siêu nhanh, đóng gói đẹp như quà tặng. Cái túi tote mình mua nhận được rất nhiều lời khen."</p>
+        <div class="testimonial-author">
+          <div class="avatar">MT</div>
+          <div>
+            <p class="author-name">Minh Thư</p>
+            <p class="author-meta">TP. HCM · Mua lần đầu</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Mình thích triết lý 'ít nhưng chất' của Remolacha. Mỗi món đều có câu chuyện riêng và mang lại cảm giác đặc biệt."</p>
+        <div class="testimonial-author">
+          <div class="avatar">TL</div>
+          <div>
+            <p class="author-name">Tuấn Linh</p>
+            <p class="author-meta">Đà Nẵng · Đã mua 6 sản phẩm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     NEWSLETTER
+════════════════════════════════════════════ -->
+<div class="newsletter-section">
+  <div class="newsletter-text">
+    <h2 class="newsletter-title">Đừng bỏ lỡ <em>bộ sưu tập mới.</em></h2>
+    <p class="newsletter-sub">Nhận thông báo sớm nhất và ưu đãi dành riêng cho thành viên.</p>
+  </div>
+  <form class="newsletter-form" onsubmit="return false;">
+    <input class="newsletter-input" type="email" placeholder="Địa chỉ email của bạn" />
+    <button class="newsletter-btn" type="submit">Đăng ký</button>
+  </form>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">Remolacha<sup>®</sup></a>
+      <p>Thời trang tối giản, chất liệu tự nhiên. Mỗi sản phẩm là một lời hứa về sự bền vững và tinh tế.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Sản phẩm</p>
+      <ul class="footer-links">
+        <li><a href="#">Áo</a></li>
+        <li><a href="#">Quần</a></li>
+        <li><a href="#">Phụ kiện</a></li>
+        <li><a href="#">Bộ sưu tập</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Hỗ trợ</p>
+      <ul class="footer-links">
+        <li><a href="#">Hướng dẫn size</a></li>
+        <li><a href="#">Chính sách đổi trả</a></li>
+        <li><a href="#">Theo dõi đơn hàng</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Liên hệ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Về chúng tôi</p>
+      <ul class="footer-links">
+        <li><a href="#">Câu chuyện</a></li>
+        <li><a href="#">Tạp chí</a></li>
+        <li><a href="#">Bền vững</a></li>
+        <li><a href="#">Tuyển dụng</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Remolacha. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">TikTok</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<script>
+  /* ── Video fade loop ── */
+  (function () {
+    const video = document.getElementById('bg-video');
+    const FADE = 0.5; // seconds
+    let raf;
+
+    function loop() {
+      const t = video.currentTime;
+      const d = video.duration;
+      if (!d || isNaN(d)) { raf = requestAnimationFrame(loop); return; }
+
+      if (t < FADE) {
+        video.style.opacity = (t / FADE).toString();
+      } else if (t > d - FADE) {
+        video.style.opacity = ((d - t) / FADE).toString();
+      } else {
+        video.style.opacity = '1';
+      }
+      raf = requestAnimationFrame(loop);
+    }
+
+    video.style.opacity = '0';
+
+    video.addEventListener('canplay', () => {
+      video.play().catch(() => {});
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(loop);
+    });
+
+    video.addEventListener('ended', () => {
+      video.style.opacity = '0';
+      setTimeout(() => {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }, 100);
+    });
+  })();
+
+  /* ── Mobile nav ── */
+  const hamburger = document.getElementById('hamburger');
+  const navMenu   = document.getElementById('nav-menu');
+
+  hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+  });
+
+  navMenu.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') navMenu.classList.remove('open');
+  });
+
+  /* ── Intersection observer: fade-rise on scroll ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll(
+    '.product-card, .value-item, .testimonial-card, .collection-banner, .newsletter-section'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
